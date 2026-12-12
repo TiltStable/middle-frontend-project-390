@@ -1,0 +1,18 @@
+.native-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #fff;
+  font: inherit;
+}
+
+.native-select:focus {
+  outline: 2px solid #1c7ed6;
+  outline-offset: -1px;
+}
+
+.native-select:disabled {
+  background-color: #f1f3f5;
+  cursor: not-allowed;
+}

@@ -1,48 +1,46 @@
-import { useEffect, useState } from 'react';
-import { Alert, Container, Loader, List, Stack, Text, Title } from '@mantine/core';
-import { fetchCities, type City } from '../api/cities';
+import { Container, Stack, Title } from '@mantine/core';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router';
+import { fetchCities } from '../api/cities';
+import { fetchFlights } from '../api/flights';
+import FlightResults from '../components/FlightResults';
+import FlightSearchForm from '../components/FlightSearchForm';
+import { parseFlightSearch, toSearchParams } from '../lib/searchParams';
 
 export default function HomePage() {
-  const [cities, setCities] = useState<City[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = parseFlightSearch(searchParams);
 
-  useEffect(() => {
-    fetchCities()
-      .then(setCities)
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : String(err));
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
+  const citiesQuery = useQuery({
+    queryKey: ['cities'],
+    queryFn: fetchCities,
+    staleTime: Infinity,
+  });
+
+  const flightsQuery = useQuery({
+    queryKey: ['flights', search.origin, search.destination, search.date, search.passengers],
+    queryFn: () => fetchFlights(search),
+    placeholderData: keepPreviousData,
+  });
 
   return (
-    <Container size="sm" py="xl">
+    <Container size="md" py="xl">
       <Stack gap="lg">
         <Title order={1}>Поиск рейсов</Title>
-        {loading && <Loader size="sm" />}
-        {error && (
-          <Alert color="red" title="Не удалось загрузить города">
-            {error}
-          </Alert>
-        )}
-        {!loading && !error && cities.length === 0 && <Text c="dimmed">Города не найдены</Text>}
-        {!loading && !error && cities.length > 0 && (
-          <List spacing="xs">
-            {cities.map((city) => (
-              <List.Item key={city.code}>
-                <Text span fw={500}>
-                  {city.name}
-                </Text>{' '}
-                <Text span c="dimmed">
-                  ({city.code}, {city.country ?? 'страна не указана'})
-                </Text>
-              </List.Item>
-            ))}
-          </List>
-        )}
+        <FlightSearchForm
+          key={`${search.origin}-${search.destination}-${search.date}-${search.passengers}`}
+          cities={citiesQuery.data}
+          citiesLoading={citiesQuery.isPending}
+          citiesError={citiesQuery.isError ? (citiesQuery.error.message ?? null) : null}
+          initial={search}
+          onSubmit={(next) => setSearchParams(toSearchParams(next))}
+        />
+        <FlightResults
+          isPending={flightsQuery.isPending}
+          isError={flightsQuery.isError}
+          error={flightsQuery.error}
+          flights={flightsQuery.data ?? []}
+        />
       </Stack>
     </Container>
   );
