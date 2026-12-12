@@ -14,6 +14,30 @@ export interface Money {
   currency: string;
 }
 
+export interface Passenger {
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
+  documentNumber: string;
+}
+
+export type BookingStatus = 'confirmed' | 'cancelled';
+
+export interface Contact {
+  email: string;
+  phone: string;
+}
+
+export interface Booking {
+  code: string;
+  status: BookingStatus;
+  flight: Flight;
+  passengers: Passenger[];
+  contact: Contact;
+  totalPrice: Money;
+  createdAt: string;
+}
+
 export interface Flight {
   id: string;
   flightNumber: string;
