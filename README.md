@@ -13,6 +13,12 @@ mock-сервера из спецификации (Prism), а реальный �
 Учебный проект Хекслета: https://ru.hexlet.io/programs/middle-frontend
 Как это должно работать: https://files.hexlet.app/a/5bi6gu
 
+Развернутое приложение: https://flight-booking-390.onrender.com
+Деплой на каждый пуш в main выполняет GitHub Actions (workflow `deploy`);
+настройки сервиса зафиксированы в `render.yaml`. Free-инстанс «засыпает» при
+простое — первый запрос после паузы идёт дольше (холодный старт). Брони
+хранятся в памяти сервера и сбрасываются при перезапуске/редеплое.
+
 ## Стек
 
 - React 19 + TypeScript

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: flight-booking-390
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: make install && make build
+    startCommand: make start
+    healthCheckPath: /api/cities
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
