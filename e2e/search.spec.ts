@@ -49,7 +49,7 @@ test('shows flights immediately with the default search', async ({ page }) => {
 
 test('search submit updates URL, request params and rendered results', async ({ page }) => {
   // Distinct flight for destination=AER proves query params drive the render,
-  // not just the wire: Prism would return the same 3 flights for anything.
+  // not just the wire: a real search for MOW -> AER would return its own data.
   const aerFlight: Flight = {
     id: 'fl_aer_test',
     flightNumber: 'ZZ0001',

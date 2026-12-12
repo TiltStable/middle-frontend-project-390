@@ -44,7 +44,10 @@ test('deep link shows the selected flight and the booking form', async ({ page }
   await page.goto('/booking/fl_1');
 
   await expect(page.getByTestId('booking-flight')).toBeVisible();
-  await expect(page.getByTestId('booking-flight')).toContainText('SU1234');
+  // fl_1 is the first seeded flight (MOW -> LED) on the real server; the
+  // flight number depends on server data, so only the route is asserted.
+  await expect(page.getByTestId('booking-flight')).toContainText('Москва');
+  await expect(page.getByTestId('booking-flight')).toContainText('Санкт-Петербург');
   await expect(page.getByTestId('booking-form')).toBeVisible();
   expect(consoleErrors).toEqual([]);
 });
@@ -147,17 +150,9 @@ test('network failure shows booking-error', async ({ page }) => {
   await expect(page.getByTestId('booking-success')).toHaveCount(0);
 });
 
+// The real server answers 404 for unknown flight ids by itself
+// (contract behaviour), so no interception is needed here.
 test('unknown flight id shows flight-not-found', async ({ page }) => {
-  await page.route(
-    (url) => url.pathname === '/api/flights/fl_missing',
-    (route) =>
-      route.fulfill({
-        status: 404,
-        contentType: 'application/json',
-        body: JSON.stringify({ code: 'not_found', message: 'Рейс не найден' }),
-      }),
-  );
-
   await page.goto('/booking/fl_missing');
 
   await expect(page.getByTestId('flight-not-found')).toBeVisible();
