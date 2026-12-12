@@ -9,4 +9,4 @@ services:
     healthCheckPath: /api/cities
     envVars:
       - key: NODE_VERSION
-        value: "24"
+        value: '24'
