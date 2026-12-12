@@ -1,13 +1,4 @@
-export interface City {
-  code: string;
-  name: string;
-  country?: string;
-}
-
-interface ApiErrorBody {
-  code: string;
-  message: string;
-}
+import type { ApiErrorBody, City } from './types';
 
 export async function fetchCities(): Promise<City[]> {
   const response = await fetch('/api/cities');
