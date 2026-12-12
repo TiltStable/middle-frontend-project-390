@@ -35,22 +35,29 @@ make install    # = npm ci
 
 ## Использование
 
-Локальная разработка ведётся против mock-сервера, поднятого из спецификации API:
+Приложение и API поднимаются одной командой на http://localhost:8080 —
+реальный бэкенд (`@hexlet/frontend-flight-booking-server`) раздаёт собранную
+статику из `dist/` и все эндпоинты `/api/...` на одном origin:
 
 ```bash
-npm run mock    # Prism на http://localhost:4010 (терминал 1)
-npm run dev     # Vite dev server на http://localhost:5173 (терминал 2)
+make install
+make build
+make start      # http://localhost:8080
 ```
 
-В коде приложения API вызывается по относительным путям (`/api/...`).
-Адрес бэкенда знает только дев-сервер (прокси в `vite.config.ts`), поэтому
-переключение с мока на реальный сервер не потребует правок кода.
+Для дев-разработки с горячей перезагрузкой: `npx frontend-flight-booking-server
+start` (API на 8080) и `npm run dev` (Vite на 5173, прокси `/api` → 8080).
+Прокси живёт только в `vite.config.ts`; в коде приложения API вызывается по
+относительным путям (`/api/...`), поэтому смена бэкенда не требует правок кода.
+Оффлайн-разработка UI возможна против Prism-мока: `npm run mock` (порт 4010) с
+временной сменой цели прокси на `http://localhost:4010`.
 
 Browser-тесты (Playwright) запускаются против работающего приложения,
 адрес берётся из `APP_URL`:
 
 ```bash
-APP_URL=http://localhost:5173 make test    # нужны запущенные npm run mock + npm run dev
+make start                                # терминал 1
+APP_URL=http://localhost:8080 make test   # терминал 2
 ```
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
