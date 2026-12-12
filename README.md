@@ -2,6 +2,8 @@
 
 [![hexlet-check](https://github.com/TiltStable/middle-frontend-project-390/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/TiltStable/middle-frontend-project-390/actions)
 
+[![ci](https://github.com/TiltStable/middle-frontend-project-390/actions/workflows/ci.yml/badge.svg)](https://github.com/TiltStable/middle-frontend-project-390/actions/workflows/ci.yml)
+
 Разработайте фронтенд сервиса бронирования авиабилетов на любом фреймворке
 (React, Vue, Svelte, Angular, Solid и др.). Бэкенд предоставляет Хекслет: контракт API
 спроектирован через TypeSpec и сгенерирован в OpenAPI. На старте вы собираете интерфейс против
@@ -43,6 +45,13 @@ npm run dev     # Vite dev server на http://localhost:5173 (терминал 2
 В коде приложения API вызывается по относительным путям (`/api/...`).
 Адрес бэкенда знает только дев-сервер (прокси в `vite.config.ts`), поэтому
 переключение с мока на реальный сервер не потребует правок кода.
+
+Browser-тесты (Playwright) запускаются против работающего приложения,
+адрес берётся из `APP_URL`:
+
+```bash
+APP_URL=http://localhost:5173 make test    # нужны запущенные npm run mock + npm run dev
+```
 
 <!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
 
