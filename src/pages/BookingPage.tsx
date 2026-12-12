@@ -10,7 +10,8 @@ function humanizeBookingError(error: Error | null): string {
   if (!error) {
     return 'Не удалось оформить бронь. Попробуйте ещё раз.';
   }
-  if (error.message === 'Failed to fetch') {
+  // Network failures surface as TypeError across browsers (message text varies).
+  if (error instanceof TypeError) {
     return 'Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.';
   }
   return error.message;

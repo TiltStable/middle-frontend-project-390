@@ -5,8 +5,10 @@ import { createRoot } from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Navigate, RouterProvider, createBrowserRouter } from 'react-router';
+import Layout from './components/Layout';
 import BookingPage from './pages/BookingPage';
 import HomePage from './pages/HomePage';
+import LookupPage from './pages/LookupPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,8 +22,14 @@ const queryClient = new QueryClient({
 });
 
 const router = createBrowserRouter([
-  { path: '/', element: <HomePage /> },
-  { path: '/booking/:flightId', element: <BookingPage /> },
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/booking/:flightId', element: <BookingPage /> },
+      { path: '/lookup', element: <LookupPage /> },
+    ],
+  },
   { path: '*', element: <Navigate to="/" replace /> },
 ]);
 
