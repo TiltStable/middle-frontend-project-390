@@ -6,4 +6,10 @@ setup: install
 build:
 	npm run build
 
-.PHONY: install setup build
+lint:
+	npm run lint
+
+test:
+	npm test
+
+.PHONY: install setup build lint test
