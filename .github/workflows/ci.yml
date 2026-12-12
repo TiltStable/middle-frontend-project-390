@@ -28,11 +28,9 @@ jobs:
 
       - name: Run browser tests
         run: |
-          npm run mock >/tmp/prism.log 2>&1 &
-          PRISM_PID=$!
-          npx vite preview --port 4173 --strictPort >/tmp/preview.log 2>&1 &
-          PREVIEW_PID=$!
-          trap 'kill "$PRISM_PID" "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          npx frontend-flight-booking-server start -s dist >/tmp/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           wait_for() {
             name="$1"
             url="$2"
@@ -48,7 +46,7 @@ jobs:
             tail -20 "$log" >&2
             exit 1
           }
-          wait_for "Prism mock" "http://localhost:4010/api/cities" /tmp/prism.log
-          wait_for "Vite preview" "http://localhost:4173/" /tmp/preview.log
+          wait_for "Real API" "http://localhost:8080/api/cities" /tmp/server.log
+          wait_for "Static app" "http://localhost:8080/" /tmp/server.log
           npx playwright install --with-deps chromium
-          APP_URL=http://localhost:4173 make test
+          APP_URL=http://localhost:8080 make test
